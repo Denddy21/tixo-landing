@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тихо — мой дневник</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+
+  <!-- ─── SIDEBAR ─── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-small">тихо</div>
+      <div class="user-info" id="userInfo">
+        <div class="user-avatar" id="userAvatar">?</div>
+        <div class="user-details">
+          <div class="user-name" id="userName">Загрузка...</div>
+          <div class="user-badge" id="userBadge">про</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-actions">
+      <button class="btn-new-note" onclick="createNote()">
+        <span>+</span> Новая заметка
+      </button>
+    </div>
+
+    <div class="notes-nav" id="notesNav">
+      <!-- список заметок -->
+    </div>
+
+    <div class="sidebar-nav-extra">
+      <button class="btn-sidebar-nav" onclick="showMoods()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+        </svg>
+        Мои эмоции
+      </button>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="btn-logout" onclick="logout()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Выйти из аккаунта
+      </button>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN AREA ─── -->
+  <main class="main" id="main">
+
+    <!-- ЭКРАН: пусто -->
+    <div class="empty-screen" id="emptyScreen">
+      <div class="empty-icon">🌙</div>
+      <h2>Здесь пока тихо</h2>
+      <p>Создай первую заметку — напиши что угодно,<br>это только для тебя</p>
+      <button class="btn-primary" onclick="createNote()">Начать запись</button>
+    </div>
+
+    <!-- ЭКРАН: редактор заметки -->
+    <div class="editor-screen" id="editorScreen" style="display:none">
+      <div class="editor-topbar">
+        <div class="editor-meta">
+          <input
+            type="text"
+            id="noteTitle"
+            class="note-title-input"
+            placeholder="Заголовок (необязательно)"
+            oninput="markDirty()"
+          />
+          <div class="note-date-label" id="noteDateLabel"></div>
+        </div>
+        <div class="editor-actions">
+          <button class="btn-save" id="saveBtn" onclick="saveNote()" disabled>Сохранено</button>
+          <button class="btn-chat-deep" onclick="openChat('deep')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            Разобраться
+          </button>
+          <button class="btn-chat-friend" onclick="openChat('friend')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Выговориться
+          </button>
+          <button class="btn-delete" onclick="deleteNote()" title="Удалить">🗑</button>
+        </div>
+      </div>
+
+      <!-- ТРЕКЕР НАСТРОЕНИЯ -->
+      <div class="mood-bar" id="moodBar">
+        <span class="mood-bar-label">Как ты сейчас?</span>
+        <div class="mood-emojis">
+          <button class="mood-btn" data-mood="1" onclick="saveMood(1)" title="Плохо">😔</button>
+          <button class="mood-btn" data-mood="2" onclick="saveMood(2)" title="Неплохо">😟</button>
+          <button class="mood-btn" data-mood="3" onclick="saveMood(3)" title="Нормально">😐</button>
+          <button class="mood-btn" data-mood="4" onclick="saveMood(4)" title="Хорошо">🙂</button>
+          <button class="mood-btn" data-mood="5" onclick="saveMood(5)" title="Отлично">🤩</button>
+        </div>
+        <span class="mood-saved" id="moodSaved"></span>
+      </div>
+
+      <textarea
+        id="noteContent"
+        class="note-editor"
+        placeholder="Что у тебя сегодня на душе?
+
+Пиши всё что угодно — мысли, тревоги, радости, планы...
+Никто не увидит эту запись."
+        oninput="markDirty()"
+      ></textarea>
+    </div>
+
+    <!-- ЭКРАН: AI чат -->
+    <div class="chat-screen" id="chatScreen" style="display:none">
+      <div class="chat-topbar">
+        <button class="btn-back-note" onclick="backToNote()">← к заметке</button>
+        <div class="chat-title-area">
+          <span class="online-dot"></span>
+          <span class="chat-title-text">Тихо</span>
+        </div>
+        <div style="width:120px"></div>
+      </div>
+
+      <div class="chat-note-context" id="chatNoteContext">
+        <!-- контекст заметки -->
+      </div>
+
+      <div class="chat-messages" id="chatMessages"></div>
+
+      <div class="chat-input-wrap">
+        <textarea
+          id="chatInput"
+          class="chat-input"
+          placeholder="Напиши что-нибудь..."
+          rows="1"
+          onkeydown="handleChatKey(event)"
+          oninput="autoResize(this)"
+        ></textarea>
+        <button class="btn-send" onclick="sendChatMessage()" id="chatSendBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ЭКРАН: АНАЛИТИКА -->
+    <div class="moods-screen" id="moodsScreen" style="display:none">
+      <div class="editor-topbar">
+        <div class="editor-meta">
+          <div class="note-title-input" style="font-size:20px">📊 Мои эмоции</div>
+          <div class="note-date-label">настроение за последние 30 дней</div>
+        </div>
+      </div>
+
+      <div class="moods-content">
+        <!-- Карточка дайджеста -->
+        <div class="digest-card" id="digestCard" style="display:none">
+          <div class="digest-header">
+            <span class="digest-star">❖</span>
+            <span class="digest-title" id="digestTitle">Твоя неделя</span>
+          </div>
+          <p class="digest-text" id="digestText"></p>
+          <button class="digest-btn" onclick="openDigestChat()">Обсудить это →</button>
+        </div>
+
+        <!-- Статистика -->
+        <div class="mood-stats" id="moodStats">
+          <div class="mood-stat-card" id="statWeek"></div>
+          <div class="mood-stat-card" id="statFrequent"></div>
+          <div class="mood-stat-card" id="statCompare"></div>
+        </div>
+
+        <!-- График -->
+        <div class="mood-chart-wrap">
+          <canvas id="moodChart"></canvas>
+        </div>
+
+        <!-- Календарь -->
+        <div class="mood-calendar" id="moodCalendar"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Мобильная кнопка меню -->
+  <button class="mobile-menu-btn" onclick="toggleSidebar()" id="mobileMenuBtn">☰</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- DEV PANEL — убери перед продакшном -->
+  <button class="dev-panel-toggle" id="devToggle" onclick="toggleDevPanel()">🛠 dev</button>
+  <div class="dev-panel" id="devPanel" style="display:none;bottom:56px">
+    <div class="dev-panel-title">⚙️ Dev tools</div>
+    <button class="dev-btn" onclick="devResetMood()">🔄 Сбросить настроение сегодня</button>
+    <button class="dev-btn" onclick="devFillMoods()">📅 Наполнить 30 дней</button>
+    <button class="dev-btn" onclick="devClearMoods()">🗑 Очистить настроения</button>
+    <button class="dev-btn" onclick="showMoods()">📊 Открыть аналитику</button>
+  </div>
+</body>
+</html>

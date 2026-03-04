@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Войти — Тихо</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --surface: #ffffff;
+      --border: rgba(0,0,0,0.08);
+      --text: #2c2825;
+      --text-muted: #9b9189;
+      --accent: #7a9eb5;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: var(--bg);
+      font-family: 'Mulish', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 48px 40px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.06);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 36px;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+    .tg-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .note {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .back {
+      margin-top: 32px;
+      display: inline-block;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .back:hover { color: var(--text); }
+
+    /* Пока бот не настроен — показываем заглушку */
+    .tg-placeholder {
+      background: #2AABEE;
+      color: white;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: 'Mulish', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: opacity 0.2s;
+    }
+    .tg-placeholder:hover { opacity: 0.88; }
+    .tg-icon { font-size: 20px; }
+
+    .setup-note {
+      background: #fff8e6;
+      border: 1px solid #f0d070;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 13px;
+      color: #7a6020;
+      text-align: left;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+    .setup-note strong { font-weight: 600; }
+    .setup-note code {
+      background: rgba(0,0,0,0.08);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+    @media (max-width: 480px) {
+      .card { padding: 36px 24px; border-radius: 20px; }
+      .logo { font-size: 28px; }
+      .subtitle { font-size: 13px; margin-bottom: 28px; }
+      .subtitle br { display: none; }
+      .note { font-size: 11px; }
+      body { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">тихо</div>
+    <p class="subtitle">Войди через Telegram чтобы<br>сохранять заметки и вести дневник</p>
+
+    <div class="setup-note" id="setupNote" style="display:none">
+      ⚙️ <strong>Нужно настроить бота</strong>
+    </div>
+
+    <div class="tg-wrap">
+      <div id="tg-widget"></div>
+    </div>
+
+    <p class="note">🔒 Мы получаем только твоё имя и фото.<br>Никаких личных данных, никаких сообщений.</p>
+    <a href="index.html" class="back">← Вернуться на главную</a>
+  </div>
+
+  <script>
+    async function loadAuth() {
+      try {
+        const res = await fetch('/api/bot-username');
+        const data = await res.json();
+        if (data.username) {
+          // Пробуем Telegram виджет
+          initTelegramWidget(data.username);
+          // Всегда показываем dev-кнопку как запасной вариант
+          setTimeout(() => {
+            if (!document.querySelector('#tg-widget iframe')) {
+              showDevLogin();
+            }
+          }, 2000);
+        }
+      } catch {
+        showDevLogin();
+      }
+    }
+
+    function initTelegramWidget(username) {
+      const script = document.createElement('script');
+      script.src = 'https://telegram.org/js/telegram-widget.js?22';
+      script.setAttribute('data-telegram-login', username);
+      script.setAttribute('data-size', 'large');
+      script.setAttribute('data-radius', '8');
+      script.setAttribute('data-lang', 'ru');
+      script.setAttribute('data-onauth', 'onTelegramAuth(user)');
+      script.setAttribute('data-request-access', 'write');
+      script.async = true;
+      document.getElementById('tg-widget').appendChild(script);
+    }
+
+    function showDevLogin() {
+      const wrap = document.querySelector('.tg-wrap');
+      // Убираем виджет если не загрузился
+      document.getElementById('tg-widget').innerHTML = '';
+
+      const btn = document.createElement('button');
+      btn.className = 'tg-placeholder';
+      btn.innerHTML = '<span class="tg-icon">✈️</span> Войти через Telegram';
+      btn.onclick = devLogin;
+      wrap.appendChild(btn);
+    }
+
+    async function devLogin() {
+      try {
+        const res = await fetch('/api/auth/dev', { method: 'POST' });
+        const data = await res.json();
+        if (data.token) {
+          localStorage.setItem('tixo_token', data.token);
+          localStorage.setItem('tixo_user', JSON.stringify(data.user));
+          window.location.href = 'app.html';
+        } else {
+          alert('Ошибка: ' + (data.error || 'неизвестная'));
+        }
+      } catch (err) {
+        alert('Сервер не отвечает. Запусти npm start');
+      }
+    }
+
+    window.onTelegramAuth = async function(telegramData) {
+      try {
+        const res = await fetch('/api/auth/telegram', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(telegramData)
+        });
+        const data = await res.json();
+        if (data.token) {
+          localStorage.setItem('tixo_token', data.token);
+          localStorage.setItem('tixo_user', JSON.stringify(data.user));
+          window.location.href = 'app.html';
+        } else {
+          alert('Ошибка входа: ' + (data.error || 'неизвестная ошибка'));
+        }
+      } catch (err) {
+        alert('Ошибка подключения к серверу');
+      }
+    };
+
+    loadAuth();
+  </script>
+</body>
+</html>

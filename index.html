@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тихо — место, где тебя слушают</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ─── NAV ─── -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">тихо</a>
+      <div class="nav-links">
+        <a href="#how">Как это работает</a>
+        <a href="#pricing">Тарифы</a>
+      </div>
+      <div class="nav-auth">
+        <a href="#" class="nav-login" onclick="openAuth()">Войти</a>
+        <a href="#" class="nav-cta" onclick="openAuth()">Начать</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero">
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Анонимно и безопасно
+        </div>
+        <h1 class="hero-title">Место, где тебя<br><em>действительно<br>слушают.</em></h1>
+        <p class="hero-sub">AI-дневник, который помогает разобраться в мыслях,<br>снизить тревогу и не чувствовать себя одному.</p>
+        <div class="hero-btns">
+          <a href="#" class="btn-primary" onclick="openAuth()">
+            Начать бесплатно
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#how" class="btn-secondary">Узнать больше</a>
+        </div>
+        <div class="hero-trust">
+          <div class="hero-trust-avatars">
+            <div class="trust-av" style="background:#e8c4a0">Д</div>
+            <div class="trust-av" style="background:#a0c8e8">А</div>
+            <div class="trust-av" style="background:#c4b0d8">М</div>
+          </div>
+          <span>Уже пользуются те, кому важно быть услышанным</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card hero-card-note">
+          <div class="hc-header">
+            <div class="hc-dot"></div>
+            <span>Мой дневник</span>
+          </div>
+          <div class="hc-lines">
+            <div class="hc-line" style="width:85%"></div>
+            <div class="hc-line" style="width:60%"></div>
+            <div class="hc-line" style="width:72%"></div>
+            <div class="hc-line" style="width:45%"></div>
+          </div>
+          <div class="hc-cursor"></div>
+        </div>
+
+        <div class="hero-card hero-card-chat">
+          <div class="hc-msg hc-msg-ai">Я здесь. Расскажи мне...</div>
+          <div class="hc-msg hc-msg-user">Сегодня было тяжело</div>
+          <div class="hc-msg hc-msg-ai">Расскажи, что произошло. Я слушаю.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── HOW IT WORKS ─── -->
+  <section class="how" id="how">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Как это работает</div>
+        <h2 class="section-title">Три простых шага</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">01</div>
+          <div class="step-content">
+            <h3>Напиши</h3>
+            <p>Запиши что угодно — тревоги, мысли, цели. Это только для тебя.</p>
+          </div>
+          <div class="step-visual">
+            <div class="sv-line" style="width:90%"></div>
+            <div class="sv-line" style="width:65%"></div>
+            <div class="sv-line" style="width:78%"></div>
+            <div class="sv-cursor"></div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">02</div>
+          <div class="step-content">
+            <h3>Обсуди</h3>
+            <p>Одна кнопка — и твоя запись уже в чате с Тихо.</p>
+          </div>
+          <div class="step-visual">
+            <div class="sv-btn">Обсудить с Тихо</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">03</div>
+          <div class="step-content">
+            <h3>Получи поддержку</h3>
+            <p>AI мягко отвечает, помогает структурировать мысли.</p>
+          </div>
+          <div class="step-visual">
+            <div class="sv-chat-line sv-user">Не могу справиться...</div>
+            <div class="sv-chat-line sv-ai">Ты не один. Расскажи...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FEATURES ─── -->
+  <section class="features">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-label">Почему Тихо</div>
+        <h2 class="section-title">Безопасное пространство для тебя</h2>
+        <p class="section-sub">Без осуждения, без советов которые ты не просил, без страха.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <h4>Анонимно</h4>
+          <p>Никаких данных, никаких имён. Только ты и твои мысли.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <h4>Без осуждения</h4>
+          <p>Тихо никогда не скажет «ты не прав» или «это мелочи».</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </div>
+          <h4>Доступно 24/7</h4>
+          <p>В 3 ночи, в выходной — когда нужно выговориться.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><circle cx="12" cy="17" r=".5" fill="var(--accent)"/>
+            </svg>
+          </div>
+          <h4>Не даёт диагнозов</h4>
+          <p>Помогает понять себя без псевдомедицинских советов.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── DIALOGS ─── -->
+  <section class="dialogs">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-label">Живые примеры</div>
+        <h2 class="section-title">Как это звучит</h2>
+      </div>
+
+      <div class="dialogs-grid">
+        <div class="dialog-card">
+          <div class="dialog-tag">Усталость</div>
+          <div class="dialog-messages">
+            <div class="d-msg d-user">
+              <div class="d-bubble">Сегодня снова ничего не успел. Чувствую себя бесполезным.</div>
+            </div>
+            <div class="d-msg d-ai">
+              <div class="d-name">тихо</div>
+              <div class="d-bubble">Похоже, ты очень устал. Один тяжёлый день не означает, что ты недостаточно стараешься.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dialog-card">
+          <div class="dialog-tag">Тревога</div>
+          <div class="dialog-messages">
+            <div class="d-msg d-user">
+              <div class="d-bubble">Боюсь что ничего не получится. Уже второй месяц так.</div>
+            </div>
+            <div class="d-msg d-ai">
+              <div class="d-name">тихо</div>
+              <div class="d-bubble">Два месяца — это долго. Что именно пугает тебя больше всего?</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dialog-card">
+          <div class="dialog-tag">Одиночество</div>
+          <div class="dialog-messages">
+            <div class="d-msg d-user">
+              <div class="d-bubble">Никому не могу рассказать. Не хочу быть обузой.</div>
+            </div>
+            <div class="d-msg d-ai">
+              <div class="d-name">тихо</div>
+              <div class="d-bubble">Ты не обуза. Я здесь, и тебе не нужно молчать.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── DEMO CHAT ─── -->
+  <section class="demo">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-label">Попробуй</div>
+        <h2 class="section-title">Поговори с Тихо</h2>
+        <p class="section-sub">Напиши что-нибудь — ответ через пару секунд</p>
+      </div>
+
+      <div class="demo-chat">
+        <div class="demo-header">
+          <span class="demo-status"></span>
+          <span>Тихо онлайн</span>
+        </div>
+        <div class="demo-messages" id="demoMessages">
+          <div class="d-msg d-ai">
+            <div class="d-name">тихо</div>
+            <div class="d-bubble">Привет. Я здесь. Как ты сейчас?</div>
+          </div>
+        </div>
+        <div class="demo-input-area">
+          <input type="text" id="demoInput" class="demo-input" placeholder="Напиши что-нибудь..." />
+          <button class="demo-send" onclick="sendDemo()" id="demoSend">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── WHY US ─── -->
+  <section class="why">
+    <div class="container">
+      <div class="why-inner">
+        <div class="why-left">
+          <div class="section-label">Зачем Тихо</div>
+          <h2 class="section-title">Почему люди<br>выбирают нас</h2>
+          <p class="why-desc">Психолог стоит от 3000 ₽ за сессию и доступен раз в неделю. Друг не всегда готов слушать. А внутренний диалог часто только усиливает тревогу.</p>
+          <p class="why-desc">Тихо — это пространство, которое доступно всегда: когда накрывает в 3 ночи, когда не с кем поговорить, когда нужно просто выписать мысли и почувствовать что ты не один.</p>
+        </div>
+        <div class="why-right">
+          <div class="why-card">
+            <div class="why-card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Доступен мгновенно</h4>
+              <p>Не нужно ждать записи. Открыл — написал — получил поддержку. В любое время суток.</p>
+            </div>
+          </div>
+          <div class="why-card">
+            <div class="why-card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Не заменяет, а дополняет</h4>
+              <p>Тихо не психолог. Но между сессиями или когда психолога нет — это место где тебя слышат.</p>
+            </div>
+          </div>
+          <div class="why-card">
+            <div class="why-card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              </svg>
+            </div>
+            <div>
+              <h4>299 ₽ вместо 3000 ₽</h4>
+              <p>Стоимость одного кофе в месяц. За безлимитную поддержку, дневник и анализ эмоций.</p>
+            </div>
+          </div>
+          <div class="why-card">
+            <div class="why-card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Без стыда и неловкости</h4>
+              <p>Не нужно подбирать слова. Не нужно бояться реакции. Пиши как есть — AI не осудит.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PRICING ─── -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-label">Тарифы</div>
+        <h2 class="section-title">Начни бесплатно</h2>
+        <p class="section-sub">Никаких скрытых платежей.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="plan">
+          <div class="plan-name">Бесплатно</div>
+          <div class="plan-price">0 <span>₽</span></div>
+          <div class="plan-period">навсегда</div>
+          <ul class="plan-features">
+            <li><span class="pf-check">✓</span> 5 ответов AI в день</li>
+            <li><span class="pf-check">✓</span> Заметки без ограничений</li>
+            <li><span class="pf-check">✓</span> Анонимный доступ</li>
+            <li class="dim"><span class="pf-x">✗</span> Глубокий анализ</li>
+            <li class="dim"><span class="pf-x">✗</span> История эмоций</li>
+          </ul>
+          <a href="#" class="btn-plan" onclick="openAuth()">Начать</a>
+        </div>
+
+        <div class="plan plan-pro">
+          <div class="plan-badge">Популярное</div>
+          <div class="plan-name">Подписка</div>
+          <div class="plan-price">299 <span>₽/мес</span></div>
+          <div class="plan-period">отмена в любой момент</div>
+          <ul class="plan-features">
+            <li><span class="pf-check">✓</span> Безлимитные ответы AI</li>
+            <li><span class="pf-check">✓</span> Заметки без ограничений</li>
+            <li><span class="pf-check">✓</span> Глубокий режим анализа</li>
+            <li><span class="pf-check">✓</span> История эмоций</li>
+            <li><span class="pf-check">✓</span> Приоритетная поддержка</li>
+          </ul>
+          <a href="#" class="btn-primary btn-plan-pro" onclick="openAuth()">Попробовать 7 дней бесплатно</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA ─── -->
+  <section class="cta">
+    <div class="container">
+      <div class="cta-inner">
+        <h2>Начни прямо сейчас</h2>
+        <p>Регистрация за 10 секунд через Telegram. Бесплатно.</p>
+        <a href="#" class="btn-primary btn-lg" onclick="openAuth()">
+          Создать дневник
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-logo">тихо</div>
+          <p>Место, где тебя слушают.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#">Конфиденциальность</a>
+          <a href="#">Условия</a>
+          <a href="#">Контакты</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2025 Тихо</div>
+    </div>
+  </footer>
+
+  <!-- ─── AUTH MODAL ─── -->
+  <div class="auth-overlay" id="authOverlay" onclick="closeAuth(event)">
+    <div class="auth-modal">
+      <button class="auth-close" onclick="closeAuth()">&times;</button>
+
+      <div class="auth-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/></svg>
+      </div>
+
+      <div class="auth-logo">тихо</div>
+      <p class="auth-desc">Войди или создай аккаунт за 10 секунд</p>
+
+      <div class="auth-buttons">
+        <button class="btn-telegram" onclick="authViaTelegram()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 1 0 24 12.056A12.014 12.014 0 0 0 11.944 0Zm5.654 7.672L15.3 18.451c-.137.595-.502.743-.988.467l-2.775-2.045l-1.34 1.29c-.148.148-.273.273-.56.273l.2-2.82l5.13-4.637c.223-.196-.049-.306-.346-.11L8.3 14.593l-2.727-.849c-.593-.186-.604-.593.124-.878l10.66-4.11c.493-.184.927.12.765.878h-.023Z"/></svg>
+          Продолжить через Telegram
+        </button>
+      </div>
+
+      <div class="auth-footer">
+        <span>🔒</span> Получаем только имя и фото. Никаких личных данных.
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
